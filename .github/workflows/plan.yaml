@@ -1,0 +1,23 @@
+name: plan
+
+on:
+  pull_request:
+
+concurrency:
+  group: plan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Plan
+        run: nix run .#plan -- -input=false -lock-timeout=5m
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}

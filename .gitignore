@@ -1,0 +1,16 @@
+# generated
+
+config.tf.json
+
+# terraform
+
+.terraform/
+.terraform.lock.hcl
+
+# plans
+
+*.tfplan
+
+# nix
+
+result/

@@ -1,0 +1,26 @@
+name: apply
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: apply
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Apply
+        run: nix run .#apply -- -input=false -auto-approve -lock-timeout=5m
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}

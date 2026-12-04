@@ -1,0 +1,11 @@
+keys:
+  - &nekit 9997A484F1274BE3F380532F7AB07CCCF02843AE
+  - &ci age1w99z84xrakxyv4h0z9dk4us0xtcj4lqgeaes6sna8dklhqwtnfeqxx8sx5
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env)$
+    key_groups:
+      - pgp:
+          - *nekit
+        age:
+          - *ci
