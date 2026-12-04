@@ -47,7 +47,7 @@ let
       zone = "nekit.dev";
       port = 30000;
     };
-    # jiyu web
+    # jiyu
     "jiyu.sh" = {
       zone = "jiyu.sh";
       port = 30142;
@@ -56,6 +56,21 @@ let
     "install.jiyu.sh" = {
       zone = "jiyu.sh";
       port = 30113;
+    };
+    # lyrichar
+    "lyrichar.app" = {
+      zone = "lyrichar.app";
+      port = 31042;
+    };
+    # lyrichar app
+    "open.lyrichar.app" = {
+      zone = "lyrichar.app";
+      port = 31069;
+    };
+    # lyrichar api
+    "api.lyrichar.app" = {
+      zone = "lyrichar.app";
+      port = 31013;
     };
   };
 
